@@ -1,10 +1,12 @@
 """Generate LaTeX table fragments (tables/*.tex) directly from results/*.json so that no
 number in the paper is typed by hand."""
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import json, math, os
 from scipy import stats
 
-R = "/home/claude/pqhide_rev/results/"
-T = "/home/claude/pqhide_rev/tables/"
+R = os.path.join(ROOT, "results") + os.sep
+T = os.path.join(ROOT, "tables") + os.sep
 os.makedirs(T, exist_ok=True)
 L = lambda f: json.load(open(R + f))
 
@@ -91,7 +93,7 @@ try:
             s += "\\midrule\n"
         last = Km
         rec = f"{v['correct']}/{v['n_msgs']}"
-        med = f"{v['windows_median']:.0f}" if v["windows_median"] is not None else "--"
+        med = f"{v['windows_median']:g}" if v["windows_median"] is not None else "--"
         p95 = f"{v['windows_p95']:.0f}" if v["windows_p95"] is not None else "--"
         s += f"{Km} & {v['F1']} & {v['F2']} & {v['beta']} & {v['P_K_ge_Kmin']:.3f} & {nu:g} & {rec} & {med} & {p95}\\\\\n"
     s += "\\bottomrule\n\\end{tabular}\n"
@@ -137,7 +139,7 @@ except FileNotFoundError:
 N = 1 << 17
 mu, kappa = 105.0, 8.0
 import sys
-sys.path.insert(0, "/home/claude/pqhide_rev/code")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from protocol import frame_geometry
 Kmin = 105
 beta, pb = frame_geometry(N, Kmin)

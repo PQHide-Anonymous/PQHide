@@ -11,11 +11,13 @@ Channel: natural counts K ~ NB(mean mu, kappa); external edits ~ Poisson(nuN) pe
 Receiver: after each eligible window (observed K' >= Kmin) it tries the last F1 plain chunks as a ciphertext
   (BIKE-style decoding with the secret key); on success it derives K and reads phase-2 frames with K.
 Output: results/simC.json"""
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys, json, math, time, hashlib
 import numpy as np
 from multiprocessing import Pool
 from scipy import stats
-sys.path.insert(0, "/home/claude/pqhide_rev/code")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mdpc import QCMDPC
 from protocol import *
 
@@ -182,5 +184,5 @@ if __name__ == "__main__":
                       F1=v[0]["F1"], F2=v[0]["F2"], T2=v[0]["T2"], beta=v[0]["beta"], P_K_ge_Kmin=float(pk),
                       eligible_theory=theory_eligible(v[0]["F1"], v[0]["F2"], v[0]["T2"], nuN),
                       windows_theory=theory_eligible(v[0]["F1"], v[0]["F2"], v[0]["T2"], nuN) / pk)
-    json.dump(out, open("/home/claude/pqhide_rev/results/simC.json", "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "results", "simC.json"), "w"), indent=1)
     print("done", time.time() - t0)

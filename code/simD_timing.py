@@ -3,10 +3,12 @@
  - classical baselines in the *same Python harness*: RSA-2048 OAEP, X25519 ECDH+HKDF (ECIES-style)
 Also reports ciphertext/public-key sizes.  Network/cloud costs are NOT measured here.
 Output: results/simD.json"""
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys, json, time, math
 import numpy as np
 from scipy import stats
-sys.path.insert(0, "/home/claude/pqhide_rev/code")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mdpc import QCMDPC
 from protocol import *
 from cryptography.hazmat.primitives.asymmetric import rsa, padding, x25519
@@ -75,5 +77,5 @@ def ecies_dec():
     eph = x25519.X25519PrivateKey.generate().public_key()
     HKDF(hashes.SHA256(), 32, None, b"x").derive(sk.exchange(eph))
 res["X25519_ECIES"] = dict(encrypt=timeit(ecies, 300), decrypt=timeit(ecies_dec, 300), ct_bytes=32, pk_bytes=32, quantum_safe=False)
-json.dump(res, open("/home/claude/pqhide_rev/results/simD.json", "w"), indent=1)
+json.dump(res, open(os.path.join(ROOT, "results", "simD.json"), "w"), indent=1)
 print("done")

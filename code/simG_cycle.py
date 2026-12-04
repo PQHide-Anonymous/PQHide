@@ -2,9 +2,11 @@
 sender  = syndrome encapsulation + DEM + F x frame embedding
 receiver = F x frame extraction + F2 fountain solve + decode + DEM decrypt/verify
 Repeated measurements; Output: results/simG.json"""
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys, json, math, time, hashlib, numpy as np
 from scipy import stats
-sys.path.insert(0, "/home/claude/pqhide_rev/code")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mdpc import QCMDPC
 from protocol import *
 from simC_protocol import dem_encrypt, dem_decrypt, bytes_to_bits, bits_to_int, int_to_bits
@@ -49,5 +51,5 @@ for rep in range(40):
 def summ(x):
     x = np.array(x) * 1e3; n = len(x)
     return dict(mean_ms=float(x.mean()), sd_ms=float(x.std(ddof=1)), ci95_ms=float(stats.t.ppf(.975, n - 1) * x.std(ddof=1) / math.sqrt(n)), n=n)
-json.dump(dict(F=F, F1=F1, n_bits=nz, sender=summ(send), receiver=summ(recv)), open("/home/claude/pqhide_rev/results/simG.json", "w"), indent=1)
+json.dump(dict(F=F, F1=F1, n_bits=nz, sender=summ(send), receiver=summ(recv)), open(os.path.join(ROOT, "results", "simG.json"), "w"), indent=1)
 print(summ(send), summ(recv), F)
