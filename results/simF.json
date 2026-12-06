@@ -1,0 +1,39 @@
+{
+ "original_candidate_test": {
+  "trials": 300,
+  "weight_true_candidate": [
+   134,
+   134
+  ],
+  "weight_wrong_candidate_mean": 12319.953333333333,
+  "threshold_t": 134,
+  "accept_true": 1.0,
+  "accept_wrong": 0.0,
+  "allzero_message_weight_of_y": [
+   134,
+   134
+  ]
+ },
+ "revised_payload_dependence": {
+  "samples_per_class": 3000,
+  "tx_bits": 14498,
+  "mean_weight_zero": 7247.154333333333,
+  "mean_weight_random": 7248.6703333333335,
+  "expected_weight": 7249.0,
+  "ks_weight_pvalue": 0.7990409102875711,
+  "bitbias_global_pvalue_zero_payload": 0.970990738948543,
+  "per_column_pvalues_uniformity_ks": 0.39669807088908127,
+  "n_columns_tested": 2072
+ },
+ "parity_check": {
+  "keys": 200,
+  "q_odd_weight_keys": 200,
+  "t_mod_2": 0,
+  "samples": 3000,
+  "raw_syndrome_parity_equals_t_mod_2": 3000,
+  "uniform_r_bit_strings_parity_equals_t_mod_2": 1474,
+  "parity_distinguisher_advantage_on_raw_syndrome": 0.5086666666666666,
+  "projected_syndrome_parity_mean": 0.5076666666666667,
+  "projected_syndrome_parity_binomial_pvalue": 0.4113180207161674
+ }
+}
